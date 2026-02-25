@@ -1,0 +1,170 @@
+{
+  "kind": "build_request",
+  "title": "Pipeline Patrol Tracker — Initial Build",
+  "projectName": "Pipeline Patrol Tracker",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a guard authentication system: guards log in using a unique Guard ID and password. Store guard credentials (hashed passwords) in the Motoko backend. Session state should persist across page refreshes using local storage tokens.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Security guards log in with unique ID and password"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A guard can log in with a valid Guard ID and password",
+        "Invalid credentials display an error message",
+        "Authenticated guards are redirected to the patrol log interface",
+        "Session persists until the guard explicitly logs out"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement an admin authentication system using Internet Identity. Admin users authenticate via Internet Identity and are granted elevated privileges (user management and log viewing). Store admin principal IDs in the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Admin user authenticates Google Drive account (OAuth 2.0)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can log in via Internet Identity",
+        "Admin-only routes are inaccessible to regular guards",
+        "Admin session is tied to their Internet Identity principal"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a patrol log entry form for guards with the following fields: auto-stamped timestamp (date + time), guard ID (pre-filled from session), manual location entry (latitude/longitude text fields with a 'Use Current Location' button that reads the browser's Geolocation API), unusual activity type (dropdown: Suspicious persons/vehicles, Unauthorized access, Other) with a free-text field shown when 'Other' is selected, interaction details (subsections for villagers with count + topics discussed, police meeting details, sarpanch meeting details), incident/damage reporting (checkboxes: Damage to pipeline/facilities, Missing items from RoW, Other security concerns) with a free-text notes field, and an optional notes field.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Guards log patrol details with: Location capture (GPS coordinates), Time and day auto-stamped, Unusual activity report (text/dropdown), Interactions with people (villagers, police, sarpanch, etc.), Details of meetings with officials (police, sarpanch), Report damage/missing facilities on RoW"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Timestamp is auto-populated when the form is opened and cannot be edited by the guard",
+        "Guard ID is pre-filled and read-only",
+        "Location fields accept manual lat/lng input and can be populated via the browser Geolocation API",
+        "Unusual activity dropdown shows all three options; selecting 'Other' reveals a free-text input",
+        "Interaction subsections for villagers, police, and sarpanch are each independently fillable",
+        "Incident checkboxes allow multiple selections with a notes field",
+        "Submitting a valid form saves the entry to the backend and shows a success confirmation"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Store patrol log entries in the Motoko backend as structured records with the following fields: timestamp (Int), guardId (Text), latitude (Float), longitude (Float), unusualActivityType (Text), unusualActivityDetails (Text), villagerInteractionCount (Nat), villagerTopics (Text), policeInteractionDetails (Text), sarpanchInteractionDetails (Text), incidents (array of Text), incidentNotes (Text), additionalNotes (Text). Expose a backend function for guards to submit a new patrol log and for admins to retrieve all logs.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Each patrol log stored in Google Drive (admin's authorized account)",
+          "Data format: structured (e.g., Google Sheets) with columns for: Timestamp, Location, Guard ID, Activity type, Interactions, Incidents/Damage"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A submitted patrol log is persisted in stable storage in the backend",
+        "The backend enforces that only authenticated guards can submit logs",
+        "The backend enforces that only admins can retrieve all logs",
+        "All required fields are validated before storage"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build an admin dashboard that displays all submitted patrol logs in a tabular view with columns for: Timestamp, Guard ID, Location (lat/lng), Unusual Activity Type, Villager Interactions, Police Interactions, Sarpanch Interactions, Incidents, and Notes. Include filtering controls by date range and Guard ID. Include a CSV export button that downloads all visible log entries as a CSV file.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Admin can view all patrol logs in Google Drive"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The admin dashboard is only accessible to authenticated admin users",
+        "All patrol logs are displayed in a sortable table",
+        "Filtering by date range narrows the visible rows",
+        "Filtering by Guard ID narrows the visible rows",
+        "Clicking the CSV export button downloads a well-formed CSV of the filtered rows"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a guard user management interface for the admin. Admin can view all registered guard accounts (Guard ID, display name, status). Admin can add a new guard (set Guard ID, display name, initial password). Admin can edit an existing guard's details (display name, password reset). Admin can deactivate/reactivate a guard account to prevent login.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "User management for guards (admin can add/edit users)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can see a list of all guard accounts",
+        "Admin can create a new guard account with a unique Guard ID",
+        "Admin can reset a guard's password",
+        "Admin can deactivate a guard account; deactivated guards cannot log in",
+        "All changes are persisted in the backend"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply a consistent, industrial-grade visual theme throughout the app. Use a dark, high-contrast palette evoking pipeline/field operations (e.g., deep navy or charcoal backgrounds, amber/yellow accents for actions, white text). Use a sturdy sans-serif typeface. Layout should be mobile-first with large touch targets, clear section dividers, and a sticky navigation bar. Apply the theme consistently across the login screen, patrol log form, admin dashboard, and user management pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Develop a mobile app for security guards"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages share the same color palette and typography",
+        "Interactive elements have clearly visible touch-friendly sizing",
+        "The layout is responsive and usable on mobile screen widths",
+        "The visual style is consistent and coherent across all views"
+      ]
+    }
+  ],
+  "constraints": [
+    "Google Drive API and Google OAuth 2.0 integrations are not supported on this platform; admin authentication must use Internet Identity instead, and patrol log data must be stored in the Motoko backend (not Google Drive or Google Sheets).",
+    "GPS/geolocation must use the browser's built-in Geolocation API (navigator.geolocation); native mobile GPS APIs are not available.",
+    "Push notifications are not supported on this platform; omit that feature.",
+    "Biometric authentication is not supported; guards must authenticate with ID and password only.",
+    "Photo upload functionality is not supported; omit photo attachment from patrol logs.",
+    "Do not edit any files under frontend/src/hooks/ or frontend/src/components/ui."
+  ],
+  "nonGoals": [
+    "Google Drive or Google Sheets integration",
+    "Google OAuth 2.0 admin authentication",
+    "Native Android or iOS mobile app packaging",
+    "Push/email notifications to admin",
+    "Biometric authentication for guards",
+    "Photo or file attachment upload",
+    "Offline data sync / service worker caching",
+    "Data encryption logic (platform handles transport security)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Pipeline field operations logo mark: a bold shield icon with a pipeline silhouette running across it, amber on dark navy background (logo-mark.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

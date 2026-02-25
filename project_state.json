@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Pipeline Patrol Tracker: A cross-platform mobile app (Android & iOS) for security guards to log foot patrol activities over petroleum pipeline Right-of-Way (RoW). Guards log GPS-stamped patrol entries including unusual activities, interactions, and incidents. Data is stored in an admin-authorized Google Drive account (Google Sheets format). Admin manages guard users and can view all patrol logs.",
+  "architectural_notes": [
+    "Cross-platform mobile app targeting Android and iOS",
+    "Google Drive API with OAuth 2.0 for admin authentication and data storage",
+    "Data stored in Google Sheets format under admin's authorized Google Drive account",
+    "Data encryption in transit and at rest (Google Drive handles storage encryption)",
+    "Offline support required for location capture and patrol log submission"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Pipeline field operations logo mark: a bold shield icon with a pipeline silhouette running across it, amber on dark navy background (logo-mark.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-a-guard-authentication-system-guards-log-in-using-a-unique-guard-id-and-password-store-guard-credentials-hashed-passwords-in-the-motoko-backend-session-state-should-persist-across-page-refreshes-using-local-storage-tokens",
+      "title": "Implement a guard authentication system: guards log in using a unique Guard ID and password. Store guard credentials (hashed passwords) in the Motoko backend. Session state should persist across page refreshes using local storage tokens.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-admin-authentication-system-using-internet-identity-admin-users-authenticate-via-internet-identity-and-are-granted-elevated-privileges-user-management-and-log-viewing-store-admin-principal-ids-in-the-backend",
+      "title": "Implement an admin authentication system using Internet Identity. Admin users authenticate via Internet Identity and are granted elevated privileges (user management and log viewing). Store admin principal IDs in the backend.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-patrol-log-entry-form-for-guards-with-the-following-fields-auto-stamped-timestamp-date-time-guard-id-pre-filled-from-session-manual-location-entry-latitude-longitude-text-fields-with-a-use-current-location-button-that-reads-the-browser-s-geolocation-api-unusual-activity-type-dropdown-suspicious-persons-vehicles-unauthorized-access-other-with-a-free-text-field-shown-when-other-is-selected-interaction-details-subsections-for-villagers-with-count-topics-discussed-police-meeting-details-sarpanch-meeting-details-incident-damage-reporting-checkboxes-damage-to-pipeline-facilities-missing-items-from-row-other-security-concerns-with-a-free-text-notes-field-and-an-optional-notes-field",
+      "title": "Build a patrol log entry form for guards with the following fields: auto-stamped timestamp (date + time), guard ID (pre-filled from session), manual location entry (latitude/longitude text fields with a 'Use Current Location' button that reads the browser's Geolocation API), unusual activity type (dropdown: Suspicious persons/vehicles, Unauthorized access, Other) with a free-text field shown when 'Other' is selected, interaction details (subsections for villagers with count + topics discussed, police meeting details, sarpanch meeting details), incident/damage reporting (checkboxes: Damage to pipeline/facilities, Missing items from RoW, Other security concerns) with a free-text notes field, and an optional notes field.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-admin-dashboard-that-displays-all-submitted-patrol-logs-in-a-tabular-view-with-columns-for-timestamp-guard-id-location-lat-lng-unusual-activity-type-villager-interactions-police-interactions-sarpanch-interactions-incidents-and-notes-include-filtering-controls-by-date-range-and-guard-id-include-a-csv-export-button-that-downloads-all-visible-log-entries-as-a-csv-file",
+      "title": "Build an admin dashboard that displays all submitted patrol logs in a tabular view with columns for: Timestamp, Guard ID, Location (lat/lng), Unusual Activity Type, Villager Interactions, Police Interactions, Sarpanch Interactions, Incidents, and Notes. Include filtering controls by date range and Guard ID. Include a CSV export button that downloads all visible log entries as a CSV file.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-guard-user-management-interface-for-the-admin-admin-can-view-all-registered-guard-accounts-guard-id-display-name-status-admin-can-add-a-new-guard-set-guard-id-display-name-initial-password-admin-can-edit-an-existing-guard-s-details-display-name-password-reset-admin-can-deactivate-reactivate-a-guard-account-to-prevent-login",
+      "title": "Build a guard user management interface for the admin. Admin can view all registered guard accounts (Guard ID, display name, status). Admin can add a new guard (set Guard ID, display name, initial password). Admin can edit an existing guard's details (display name, password reset). Admin can deactivate/reactivate a guard account to prevent login.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-consistent-industrial-grade-visual-theme-throughout-the-app-use-a-dark-high-contrast-palette-evoking-pipeline-field-operations-e-g-deep-navy-or-charcoal-backgrounds-amber-yellow-accents-for-actions-white-text-use-a-sturdy-sans-serif-typeface-layout-should-be-mobile-first-with-large-touch-targets-clear-section-dividers-and-a-sticky-navigation-bar-apply-the-theme-consistently-across-the-login-screen-patrol-log-form-admin-dashboard-and-user-management-pages",
+      "title": "Apply a consistent, industrial-grade visual theme throughout the app. Use a dark, high-contrast palette evoking pipeline/field operations (e.g., deep navy or charcoal backgrounds, amber/yellow accents for actions, white text). Use a sturdy sans-serif typeface. Layout should be mobile-first with large touch targets, clear section dividers, and a sticky navigation bar. Apply the theme consistently across the login screen, patrol log form, admin dashboard, and user management pages.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User authentication: Admin OAuth 2.0 Google Drive login; Guards login with unique ID/password or biometric auth",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Patrol log interface: GPS capture, auto-timestamp, unusual activity report (dropdown+text), interactions with villagers/police/sarpanch, incident/damage reporting, optional photos and notes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Google Drive data storage: Store patrol logs as structured rows in Google Sheets (Timestamp, Location, Guard ID, Activity type, Interactions, Incidents/Damage)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Admin data view: Admin can view all patrol logs via Google Drive; optional push notifications for unusual activity events",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Location services: Device GPS capture with permission handling and offline scenario support",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "User management: Admin can add and edit guard user accounts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Store patrol log entries in the Motoko backend as structured records with the following fields: timestamp (Int), guardId (Text), latitude (Float), longitude (Float), unusualActivityType (Text), unusualActivityDetails (Text), villagerInteractionCount (Nat), villagerTopics (Text), policeInteractionDetails (Text), sarpanchInteractionDetails (Text), incidents (array of Text), incidentNotes (Text), additionalNotes (Text). Expose a backend function for guards to submit a new patrol log and for admins to retrieve all logs.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Pipeline Patrol Tracker",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

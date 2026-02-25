@@ -1,0 +1,78 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T19:34:41.815Z",
+  "summary": "The diff implements the majority of the requested requirements including guard authentication, admin Internet Identity auth, patrol log form, backend storage, admin dashboard with filtering and CSV export, guard management, and industrial visual theme. A few specific acceptance criteria details are worth flagging. The logo-mark image requirement appears to be referenced in code but the actual image file is not in the diff. Some minor hallucinated features (ProfileSetupModal, UserProfile system) are present but relatively benign.",
+  "missing_requirements": [
+    {
+      "requirement": "Logo image file logo-mark.dim_256x256.png must be generated and included as an asset (a bold shield icon with pipeline silhouette, amber on dark navy background)",
+      "reason": "The build request explicitly requires the image logo-mark.dim_256x256.png. The LayoutWrapper.tsx references '/assets/generated/logo-mark.dim_256x256.png' but the actual image file is not present in the diff's added files list.",
+      "evidence": [
+        "frontend/src/components/LayoutWrapper.tsx"
+      ]
+    },
+    {
+      "requirement": "Submitting a valid patrol log form saves the entry to the backend and shows a success confirmation to the guard",
+      "reason": "The PatrolLogForm.tsx is truncated and it is unclear whether a success confirmation message is displayed after submission. The onSuccess callback prop exists but the actual success UI feedback is not visible in the diff.",
+      "evidence": [
+        "frontend/src/components/PatrolLogForm.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "ProfileSetupModal component that prompts Internet Identity admin users to enter their name on first login",
+      "reason": "The build request does not mention any profile setup flow or admin name entry modal. This is an extra feature not requested.",
+      "evidence": [
+        "frontend/src/components/ProfileSetupModal.tsx"
+      ]
+    },
+    {
+      "description": "UserProfile system with getCallerUserProfile, getUserProfile, and saveCallerUserProfile backend functions storing admin display names",
+      "reason": "The build request does not request a user profile system or profile name storage. Admin management is solely described as Internet Identity principal storage with admin privileges.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AccessDeniedScreen.tsx",
+    "frontend/src/components/AddGuardModal.tsx",
+    "frontend/src/components/AdminRouteGuard.tsx",
+    "frontend/src/components/EditGuardModal.tsx",
+    "frontend/src/components/GuardListTable.tsx",
+    "frontend/src/components/GuardLoginForm.tsx",
+    "frontend/src/components/LayoutWrapper.tsx",
+    "frontend/src/components/PatrolLogFilters.tsx",
+    "frontend/src/components/PatrolLogForm.tsx",
+    "frontend/src/components/PatrolLogTable.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/ResetGuardPasswordModal.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useGuardAuth.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/crypto.ts",
+    "frontend/src/lib/guardSession.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminDashboardPage.tsx",
+    "frontend/src/pages/AdminLoginPage.tsx",
+    "frontend/src/pages/GuardLoginPage.tsx",
+    "frontend/src/pages/GuardManagementPage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/PatrolLogPage.tsx",
+    "frontend/src/utils/csvExport.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

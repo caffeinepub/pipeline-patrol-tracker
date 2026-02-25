@@ -1,0 +1,139 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-guard-authentication-system-guards-log-in-using-a-unique-guard-id-and-password-store-guard-credentials-hashed-passwords-in-the-motoko-backend-session-state-should-persist-across-page-refreshes-using-local-storage-tokens",
+      "featureTitle": "Implement a guard authentication system: guards log in using a unique Guard ID and password. Store guard credentials (hashed passwords) in the Motoko backend. Session state should persist across page refreshes using local storage tokens.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/GuardLoginForm.tsx",
+        "frontend/src/hooks/useGuardAuth.ts",
+        "frontend/src/pages/GuardLoginPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-admin-authentication-system-using-internet-identity-admin-users-authenticate-via-internet-identity-and-are-granted-elevated-privileges-user-management-and-log-viewing-store-admin-principal-ids-in-the-backend",
+      "featureTitle": "Implement an admin authentication system using Internet Identity. Admin users authenticate via Internet Identity and are granted elevated privileges (user management and log viewing). Store admin principal IDs in the backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AccessDeniedScreen.tsx",
+        "frontend/src/components/AdminRouteGuard.tsx",
+        "frontend/src/pages/AdminLoginPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-patrol-log-entry-form-for-guards-with-the-following-fields-auto-stamped-timestamp-date-time-guard-id-pre-filled-from-session-manual-location-entry-latitude-longitude-text-fields-with-a-use-current-location-button-that-reads-the-browser-s-geolocation-api-unusual-activity-type-dropdown-suspicious-persons-vehicles-unauthorized-access-other-with-a-free-text-field-shown-when-other-is-selected-interaction-details-subsections-for-villagers-with-count-topics-discussed-police-meeting-details-sarpanch-meeting-details-incident-damage-reporting-checkboxes-damage-to-pipeline-facilities-missing-items-from-row-other-security-concerns-with-a-free-text-notes-field-and-an-optional-notes-field",
+      "featureTitle": "Build a patrol log entry form for guards with the following fields: auto-stamped timestamp (date + time), guard ID (pre-filled from session), manual location entry (latitude/longitude text fields with a 'Use Current Location' button that reads the browser's Geolocation API), unusual activity type (dropdown: Suspicious persons/vehicles, Unauthorized access, Other) with a free-text field shown when 'Other' is selected, interaction details (subsections for villagers with count + topics discussed, police meeting details, sarpanch meeting details), incident/damage reporting (checkboxes: Damage to pipeline/facilities, Missing items from RoW, Other security concerns) with a free-text notes field, and an optional notes field.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/PatrolLogForm.tsx",
+        "frontend/src/pages/PatrolLogPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-admin-dashboard-that-displays-all-submitted-patrol-logs-in-a-tabular-view-with-columns-for-timestamp-guard-id-location-lat-lng-unusual-activity-type-villager-interactions-police-interactions-sarpanch-interactions-incidents-and-notes-include-filtering-controls-by-date-range-and-guard-id-include-a-csv-export-button-that-downloads-all-visible-log-entries-as-a-csv-file",
+      "featureTitle": "Build an admin dashboard that displays all submitted patrol logs in a tabular view with columns for: Timestamp, Guard ID, Location (lat/lng), Unusual Activity Type, Villager Interactions, Police Interactions, Sarpanch Interactions, Incidents, and Notes. Include filtering controls by date range and Guard ID. Include a CSV export button that downloads all visible log entries as a CSV file.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/PatrolLogFilters.tsx",
+        "frontend/src/components/PatrolLogTable.tsx",
+        "frontend/src/pages/AdminDashboardPage.tsx",
+        "frontend/src/utils/csvExport.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-guard-user-management-interface-for-the-admin-admin-can-view-all-registered-guard-accounts-guard-id-display-name-status-admin-can-add-a-new-guard-set-guard-id-display-name-initial-password-admin-can-edit-an-existing-guard-s-details-display-name-password-reset-admin-can-deactivate-reactivate-a-guard-account-to-prevent-login",
+      "featureTitle": "Build a guard user management interface for the admin. Admin can view all registered guard accounts (Guard ID, display name, status). Admin can add a new guard (set Guard ID, display name, initial password). Admin can edit an existing guard's details (display name, password reset). Admin can deactivate/reactivate a guard account to prevent login.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AddGuardModal.tsx",
+        "frontend/src/components/EditGuardModal.tsx",
+        "frontend/src/components/GuardListTable.tsx",
+        "frontend/src/components/ResetGuardPasswordModal.tsx",
+        "frontend/src/pages/GuardManagementPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-consistent-industrial-grade-visual-theme-throughout-the-app-use-a-dark-high-contrast-palette-evoking-pipeline-field-operations-e-g-deep-navy-or-charcoal-backgrounds-amber-yellow-accents-for-actions-white-text-use-a-sturdy-sans-serif-typeface-layout-should-be-mobile-first-with-large-touch-targets-clear-section-dividers-and-a-sticky-navigation-bar-apply-the-theme-consistently-across-the-login-screen-patrol-log-form-admin-dashboard-and-user-management-pages",
+      "featureTitle": "Apply a consistent, industrial-grade visual theme throughout the app. Use a dark, high-contrast palette evoking pipeline/field operations (e.g., deep navy or charcoal backgrounds, amber/yellow accents for actions, white text). Use a sturdy sans-serif typeface. Layout should be mobile-first with large touch targets, clear section dividers, and a sticky navigation bar. Apply the theme consistently across the login screen, patrol log form, admin dashboard, and user management pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/LayoutWrapper.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

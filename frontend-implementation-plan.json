@@ -1,0 +1,233 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Pipeline Patrol Tracker — Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement guard authentication UI with Guard ID and password login, session persistence via local storage tokens",
+      "acceptanceCriteria": [
+        "A guard can log in with a valid Guard ID and password",
+        "Invalid credentials display an error message",
+        "Authenticated guards are redirected to the patrol log interface",
+        "Session persists until the guard explicitly logs out"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useGuardAuth.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage guard authentication state. Store guard session tokens in localStorage. Provide login, logout, and session check functions. Hash passwords on the client before sending to backend using SHA-256. Call backend.authenticateGuard() for validation. Persist guardId and token across page refreshes."
+        },
+        {
+          "path": "frontend/src/components/GuardLoginForm.tsx",
+          "operation": "create",
+          "description": "Create a login form component with Guard ID and password input fields. On submit, hash the password and call useGuardAuth login function. Display error messages for invalid credentials. Redirect to patrol log form on successful authentication. Apply industrial-grade dark theme styling with amber accents."
+        },
+        {
+          "path": "frontend/src/pages/GuardLoginPage.tsx",
+          "operation": "create",
+          "description": "Create a guard login page that renders the GuardLoginForm component. Include the generated logo image at frontend/public/assets/generated/logo-mark.dim_256x256.png. Apply dark navy background with consistent branding."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routing for /guard-login to render GuardLoginPage. Add route guard logic to redirect unauthenticated guards away from patrol log routes. Integrate useGuardAuth hook to check guard authentication status."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement admin authentication UI using Internet Identity with elevated privileges for user management and log viewing",
+      "acceptanceCriteria": [
+        "Admin can log in via Internet Identity",
+        "Admin-only routes are inaccessible to regular guards",
+        "Admin session is tied to their Internet Identity principal"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AdminLoginButton.tsx",
+          "operation": "create",
+          "description": "Use the authorization component to provide Internet Identity login for admins. Create a login/logout button component that uses useInternetIdentity hook. On successful login, check if the user has admin role via backend.isCallerAdmin(). Display appropriate UI state during login process. Apply industrial theme styling."
+        },
+        {
+          "path": "frontend/src/pages/AdminLoginPage.tsx",
+          "operation": "create",
+          "description": "Create an admin login page that renders the AdminLoginButton component. Include the generated logo image at frontend/public/assets/generated/logo-mark.dim_256x256.png. Provide clear messaging that this is the admin portal. Apply dark theme styling."
+        },
+        {
+          "path": "frontend/src/components/AdminRouteGuard.tsx",
+          "operation": "create",
+          "description": "Use the authorization component to create a route guard wrapper component that checks if the current user is authenticated via Internet Identity and has admin role. Call backend.isCallerAdmin() to verify admin status. Redirect non-admin users to an access denied screen. Show loading state while checking authentication."
+        },
+        {
+          "path": "frontend/src/components/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create an access denied component that displays when unauthorized users try to access admin routes. Include a message explaining access is restricted and a link back to the appropriate login page. Apply industrial theme styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routing for /admin-login to render AdminLoginPage. Wrap all admin routes (/admin/dashboard, /admin/users) with AdminRouteGuard component. Ensure admin and guard authentication flows are separate and do not interfere with each other."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build patrol log entry form UI with auto-stamped timestamp, guard ID, manual/GPS location, unusual activity dropdown, interaction subsections, incident checkboxes, and optional notes",
+      "acceptanceCriteria": [
+        "Timestamp is auto-populated when the form is opened and cannot be edited by the guard",
+        "Guard ID is pre-filled and read-only",
+        "Location fields accept manual lat/lng input and can be populated via the browser Geolocation API",
+        "Unusual activity dropdown shows all three options; selecting 'Other' reveals a free-text input",
+        "Interaction subsections for villagers, police, and sarpanch are each independently fillable",
+        "Incident checkboxes allow multiple selections with a notes field",
+        "Submitting a valid form saves the entry to the backend and shows a success confirmation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PatrolLogForm.tsx",
+          "operation": "create",
+          "description": "Create a comprehensive patrol log form component with all required fields: read-only timestamp (auto-populated with current date/time in ISO format), read-only guard ID from session, latitude and longitude text inputs with a 'Use Current Location' button that calls navigator.geolocation.getCurrentPosition(), unusual activity dropdown (Suspicious persons/vehicles, Unauthorized access, Other) with conditional free-text field for 'Other', villager interaction section with count number input and topics textarea, police interaction section with details textarea, sarpanch interaction section with details textarea, incident checkboxes (Damage to pipeline/facilities, Missing items from RoW, Other security concerns) with incident notes textarea, and additional notes textarea. On submit, call backend.submitPatrolLog() with the structured data. Display success/error messages. Apply industrial dark theme with large touch targets and clear section dividers."
+        },
+        {
+          "path": "frontend/src/pages/PatrolLogPage.tsx",
+          "operation": "create",
+          "description": "Create a page that renders the PatrolLogForm component. Check guard authentication status using useGuardAuth and redirect to login if not authenticated. Include a header with the guard's name and a logout button. Apply sticky navigation bar with industrial theme styling."
+        },
+        {
+          "path": "frontend/src/components/PatrolLogSuccessScreen.tsx",
+          "operation": "create",
+          "description": "Create a success confirmation component that displays after a patrol log is successfully submitted. Show a success message and a button to submit another log (returns to form with cleared fields). Apply industrial theme styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routing for /patrol-log to render PatrolLogPage. Add route guard to ensure only authenticated guards can access this route. Add routing for /patrol-log/success to render PatrolLogSuccessScreen."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build admin dashboard UI displaying all patrol logs in a sortable table with date range and Guard ID filtering, plus CSV export",
+      "acceptanceCriteria": [
+        "The admin dashboard is only accessible to authenticated admin users",
+        "All patrol logs are displayed in a sortable table",
+        "Filtering by date range narrows the visible rows",
+        "Filtering by Guard ID narrows the visible rows",
+        "Clicking the CSV export button downloads a well-formed CSV of the filtered rows"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePatrolLogs.ts",
+          "operation": "create",
+          "description": "Create a custom hook that fetches all patrol logs from backend.getAllPatrolLogs() using React Query. Provide loading, error, and data states. Cache the results and enable refetching. Return the logs as an array of PatrolLog objects."
+        },
+        {
+          "path": "frontend/src/components/PatrolLogTable.tsx",
+          "operation": "create",
+          "description": "Create a table component that displays patrol logs with columns: Timestamp (formatted date/time), Guard ID, Location (lat, lng), Unusual Activity Type, Villager Interactions (count + topics summary), Police Interactions (summary), Sarpanch Interactions (summary), Incidents (comma-separated), and Notes. Implement sortable column headers. Apply industrial dark theme with high-contrast borders and alternating row colors. Use responsive design for mobile viewing."
+        },
+        {
+          "path": "frontend/src/components/PatrolLogFilters.tsx",
+          "operation": "create",
+          "description": "Create a filter component with date range pickers (from date, to date) and a Guard ID dropdown/text input. On filter change, update the parent component state to trigger table filtering. Include a clear filters button. Apply industrial theme styling with amber accents for action buttons."
+        },
+        {
+          "path": "frontend/src/utils/csvExport.ts",
+          "operation": "create",
+          "description": "Create a utility function that converts an array of PatrolLog objects to CSV format. Include all relevant columns with proper escaping. Return a downloadable blob. Trigger browser download with an appropriate filename including timestamp."
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create the admin dashboard page that fetches patrol logs using usePatrolLogs hook. Render PatrolLogFilters and PatrolLogTable components. Implement client-side filtering based on selected date range and Guard ID. Include a CSV export button that calls the csvExport utility with filtered data. Wrap the entire page with AdminRouteGuard to enforce admin-only access. Include a header with logout button. Apply industrial theme styling with sticky navigation bar."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routing for /admin/dashboard to render AdminDashboardPage wrapped with AdminRouteGuard. Ensure the route is only accessible to authenticated admin users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build guard user management UI for admin to view, add, edit, and deactivate/reactivate guard accounts",
+      "acceptanceCriteria": [
+        "Admin can see a list of all guard accounts",
+        "Admin can create a new guard account with a unique Guard ID",
+        "Admin can reset a guard's password",
+        "Admin can deactivate a guard account; deactivated guards cannot log in",
+        "All changes are persisted in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useGuardManagement.ts",
+          "operation": "create",
+          "description": "Create a custom hook that provides functions to manage guards: fetch all guards via backend.getAllGuards(), add a new guard via backend.addGuard() (hash password before sending), update guard details via backend.updateGuardDetails(), reset guard password via backend.resetGuardPassword() (hash new password), and toggle guard active status via backend.updateGuardStatus(). Use React Query for data fetching and mutations with proper cache invalidation."
+        },
+        {
+          "path": "frontend/src/components/GuardListTable.tsx",
+          "operation": "create",
+          "description": "Create a table component that displays all guard accounts with columns: Guard ID, Display Name, Status (Active/Inactive). Include action buttons for each row: Edit (opens edit modal), Reset Password (opens reset modal), and Toggle Status (activate/deactivate). Apply industrial theme styling with clear visual distinction for inactive guards (e.g., gray out row)."
+        },
+        {
+          "path": "frontend/src/components/AddGuardModal.tsx",
+          "operation": "create",
+          "description": "Create a modal form component for adding a new guard. Include fields: Guard ID (unique text input), Display Name (text input), and Initial Password (password input with confirmation). On submit, hash the password and call useGuardManagement addGuard function. Display validation errors and success confirmation. Apply industrial theme styling with amber accent buttons."
+        },
+        {
+          "path": "frontend/src/components/EditGuardModal.tsx",
+          "operation": "create",
+          "description": "Create a modal form component for editing guard details. Pre-populate with the selected guard's current display name. Allow updating the display name only (Guard ID is immutable). On submit, call useGuardManagement updateGuardDetails function. Display success/error messages. Apply industrial theme styling."
+        },
+        {
+          "path": "frontend/src/components/ResetGuardPasswordModal.tsx",
+          "operation": "create",
+          "description": "Create a modal form component for resetting a guard's password. Show the guard's ID and name for confirmation. Include new password and confirm password fields. On submit, hash the new password and call useGuardManagement resetGuardPassword function. Display success/error messages. Apply industrial theme styling."
+        },
+        {
+          "path": "frontend/src/pages/GuardManagementPage.tsx",
+          "operation": "create",
+          "description": "Create the guard management page that fetches all guards using useGuardManagement hook. Render GuardListTable component. Include an 'Add Guard' button that opens AddGuardModal. Pass edit, reset password, and toggle status handlers to the table component. Wrap the entire page with AdminRouteGuard to enforce admin-only access. Include a header with logout button. Apply industrial theme styling with sticky navigation bar."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routing for /admin/users to render GuardManagementPage wrapped with AdminRouteGuard. Ensure the route is only accessible to authenticated admin users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply consistent industrial-grade visual theme with dark high-contrast palette, sturdy typeface, and mobile-first responsive layout across all pages",
+      "acceptanceCriteria": [
+        "All pages share the same color palette and typography",
+        "Interactive elements have clearly visible touch-friendly sizing",
+        "The layout is responsive and usable on mobile screen widths",
+        "The visual style is consistent and coherent across all views"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update the global CSS to define the industrial theme color palette: deep navy or charcoal backgrounds (#0A1929 or #1E293B), amber/yellow accents for actions (#F59E0B), white text (#FFFFFF), and high-contrast borders (#64748B). Set a sturdy sans-serif font family (e.g., 'Inter', 'Roboto', system-ui). Define CSS custom properties for the color scheme. Apply base styles for body with dark background and white text. Ensure all text is legible with sufficient contrast."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind configuration to include the industrial theme colors in the color palette: navy (primary background), charcoal (secondary background), amber (accent/action color), and white (text). Configure font families to use sturdy sans-serif options. Add custom spacing and sizing for large touch targets (minimum 44x44px). Configure responsive breakpoints optimized for mobile-first design."
+        },
+        {
+          "path": "frontend/src/components/LayoutWrapper.tsx",
+          "operation": "create",
+          "description": "Create a layout wrapper component that provides consistent page structure across all views. Include a sticky navigation bar at the top with the generated logo image at frontend/public/assets/generated/logo-mark.dim_256x256.png and navigation links/logout button. Apply dark navy background, amber accents, and clear section dividers. Ensure the layout is responsive and mobile-friendly with appropriate padding and margins. Use this wrapper in all page components."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all page routes with LayoutWrapper component to ensure consistent theme application. Verify that the dark theme and industrial styling are applied globally across all pages."
+        }
+      ]
+    }
+  ]
+}

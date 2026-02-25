@@ -1,0 +1,3 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with all routes: landing page, guard login, admin login, patrol log entry, admin dashboard, and guard management pages. Includes the Sonner Toaster for notifications."
+}
